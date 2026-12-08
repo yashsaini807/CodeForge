@@ -1,0 +1,15 @@
+services:
+  piston:
+    image: ghcr.io/engineer-man/piston
+    container_name: codepilot-piston
+    privileged: true
+    ports:
+      - "2000:2000"
+    tmpfs:
+      - /tmp:exec
+    volumes:
+      - piston_packages:/piston/packages
+    restart: unless-stopped
+
+volumes:
+  piston_packages:
