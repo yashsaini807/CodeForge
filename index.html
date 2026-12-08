@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodePilot AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✦</span><div><b>CodePilot</b><small>AI coding workspace</small></div></div>
+    <span class="status"><i></i> Local workspace</span>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <div class="eyebrow">YOUR AI PROGRAMMING PARTNER</div>
+      <h1>Turn ideas into <span>working code.</span></h1>
+      <p>Describe what you want, generate code, debug errors, and test it in one workspace.</p>
+    </section>
+
+    <section class="prompt-card">
+      <div class="section-heading"><div><span class="step">01</span><b>Describe your idea</b></div><span class="muted">What should the AI build?</span></div>
+      <textarea id="prompt" rows="3" placeholder="Example: Create a Python calculator that can add, subtract, multiply and divide two numbers..."></textarea>
+      <div class="prompt-actions">
+        <label class="select-wrap">Language
+          <select id="language">
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+            <option value="rust">Rust</option>
+            <option value="html">HTML</option>
+          </select>
+        </label>
+        <button id="generate" class="primary">✦ Generate code</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="editor-panel">
+        <div class="section-heading editor-heading"><div><span class="step">02</span><b>Code editor</b></div><span id="filetype" class="filetype">main.py</span></div>
+        <textarea id="code" spellcheck="false" aria-label="Code editor" placeholder="# Your generated code will appear here..."></textarea>
+        <div class="editor-actions">
+          <button id="run" class="run">▶ Run &amp; check</button>
+          <button id="debug" class="secondary">⚒ Debug code</button>
+          <button id="clear" class="ghost">Clear</button>
+        </div>
+        <div id="stdin-wrap" class="stdin-wrap">
+          <label for="stdin">Program input (stdin)</label>
+          <textarea id="stdin" rows="2" placeholder="Enter input here if your program uses input()..."></textarea>
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="section-heading"><div><span class="step">03</span><b>Results &amp; AI help</b></div></div>
+        <div class="tabs"><button class="tab active" data-tab="output">Output</button><button class="tab" data-tab="ai">AI response</button><button class="tab" data-tab="preview">HTML preview</button></div>
+        <pre id="output" class="result">Your program output will appear here.</pre>
+        <div id="ai" class="ai-result hidden">AI-generated code and debugging explanations will appear here.</div>
+        <iframe id="preview" class="preview hidden" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+    <p class="footnote">Tip: Generate → review the code → Run &amp; check. HTML runs in the preview tab. Python, Java and Rust use the isolated Piston runner.</p>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
