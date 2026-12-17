@@ -11,6 +11,8 @@ jobs:
         with:
           fetch-depth: 0
           lfs: true
+      - name: Install Hugging Face CLI
+        run: pip install -U "huggingface_hub[cli]"
       - name: Push to hub
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
